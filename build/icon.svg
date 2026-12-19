@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="100" y1="100" x2="924" y2="924" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1e2840"/>
+      <stop offset="1" stop-color="#0b0f18"/>
+    </linearGradient>
+    <linearGradient id="left" x1="250" y1="820" x2="512" y2="560" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fc5200"/>
+      <stop offset="1" stop-color="#ff8a3d"/>
+    </linearGradient>
+    <linearGradient id="right" x1="774" y1="820" x2="512" y2="560" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffb81c"/>
+      <stop offset="1" stop-color="#ffd76a"/>
+    </linearGradient>
+    <linearGradient id="arrow" x1="512" y1="640" x2="512" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0b83c9"/>
+      <stop offset="1" stop-color="#5ccbff"/>
+    </linearGradient>
+  </defs>
+  <!-- macOS-style rounded square with the standard margin -->
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#bg)"/>
+  <rect x="101.5" y="101.5" width="821" height="821" rx="183.5" fill="none" stroke="#ffffff" stroke-opacity="0.08" stroke-width="3"/>
+  <!-- two sources (Strava orange, MyWhoosh yellow) flowing into one upload -->
+  <path d="M260 812 C 260 690, 512 720, 512 590" fill="none" stroke="url(#left)" stroke-width="70" stroke-linecap="round"/>
+  <path d="M764 812 C 764 690, 512 720, 512 590" fill="none" stroke="url(#right)" stroke-width="70" stroke-linecap="round"/>
+  <path d="M512 620 L512 300" fill="none" stroke="url(#arrow)" stroke-width="76" stroke-linecap="round"/>
+  <path d="M370 418 L512 262 L654 418" fill="none" stroke="url(#arrow)" stroke-width="76" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

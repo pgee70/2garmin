@@ -1,0 +1,11 @@
+node_modules
+dist
+release
+coverage
+test-results
+playwright-report
+package-lock.json
+LICENSE
+*.png
+*.icns
+*.ico

@@ -1,0 +1,23 @@
+# dependencies & build output
+node_modules/
+dist/
+release/
+coverage/
+test-results/
+playwright-report/
+
+# secrets & local data — never commit these
+.env
+.env.*
+data/
+*.fit
+!test/fixtures/**/*.fit
+*.tcx
+!test/fixtures/**/*.tcx
+
+# IDE / OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db

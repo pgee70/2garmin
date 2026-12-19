@@ -1,0 +1,108 @@
+name: Release
+
+# Builds unsigned installers for macOS (Apple Silicon + Intel DMG/ZIP, ad-hoc
+# signed), Windows (NSIS) and Linux (AppImage) and publishes them as a GitHub
+# Release when a version tag is pushed:
+#
+#   npm version 0.2.0 && git push --follow-tags
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing tag to (re)release, e.g. v0.1.0'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Tag matches package.json version
+        shell: bash
+        run: |
+          TAG="${{ inputs.tag || github.ref_name }}"
+          VERSION="v$(node -p "require('./package.json').version")"
+          if [ "$TAG" != "$VERSION" ]; then
+            echo "::error::Tag $TAG does not match package.json version $VERSION"
+            exit 1
+          fi
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+
+  build:
+    needs: [test]
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest
+            command: npx electron-builder --mac --arm64 --x64 --publish never
+          - os: windows-latest
+            command: npx electron-builder --win --x64 --publish never
+          - os: ubuntu-latest
+            command: npx electron-builder --linux --x64 --publish never
+    runs-on: ${{ matrix.os }}
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: ${{ matrix.command }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-${{ matrix.os }}
+          path: |
+            release/*.dmg
+            release/*.zip
+            release/*.exe
+            release/*.AppImage
+          if-no-files-found: error
+
+  publish:
+    needs: [build]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+      - run: ls -la artifacts
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.tag || github.ref_name }}
+          generate_release_notes: true
+          body: |
+            ## Downloads
+
+            | Platform | File |
+            |---|---|
+            | macOS (Apple Silicon) | `2Garmin-*-mac-arm64.dmg` |
+            | macOS (Intel) | `2Garmin-*-mac-x64.dmg` |
+            | Windows | `2Garmin-*-win-x64.exe` |
+            | Linux | `2Garmin-*-linux-x86_64.AppImage` |
+
+            The builds are **not signed with a developer certificate**. On macOS, after copying
+            2Garmin to Applications, run `xattr -dr com.apple.quarantine /Applications/2Garmin.app`
+            once (or right-click → Open). On Windows choose **More info → Run anyway**.
+          files: artifacts/*
