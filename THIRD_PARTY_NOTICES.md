@@ -5,14 +5,14 @@
 
 ## mywhoosh2garmin
 
-<https://github.com/pgee70/mywhoosh2garmin> — GPL-3.0.
-The MyWhoosh client, the FIT fixes (session averages, temperature stripping,
+By Peter Gee — GPL-3.0. The predecessor of 2Garmin's MyWhoosh support; its
+repository has been removed now that 2Garmin replaces it. The MyWhoosh client, the FIT fixes (session averages, temperature stripping,
 device identity) and the Garmin SSO/upload client were ported from its Go code.
 
 ## strava-activities-bulk-exporter-for-garmin-connect
 
-<https://github.com/pgee70/strava-activities-bulk-exporter-for-garmin-connect>,
-a fork of <https://github.com/ZeanQin/strava-activities-bulk-exporter-for-garmin-connect>
+Peter Gee's fork (since removed; 2Garmin replaces it) of
+<https://github.com/ZeanQin/strava-activities-bulk-exporter-for-garmin-connect>
 by Zean Qin — MIT License.
 
 The Strava login/export approach, the TCX → FIT converter (itself ported from

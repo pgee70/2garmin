@@ -3,10 +3,10 @@
 **Get your MyWhoosh rides and SmartRow / Strava workouts into Garmin Connect** —
 with the fixes Garmin needs to compute Training Effect, VO2max and training load.
 
-2Garmin is a desktop app (macOS, Windows, Linux) that replaces
-[mywhoosh2garmin](https://github.com/pgee70/mywhoosh2garmin) and the
-[Strava bulk exporter for Garmin Connect](https://github.com/pgee70/strava-activities-bulk-exporter-for-garmin-connect)
-with a single dashboard.
+2Garmin is a desktop app (macOS, Windows, Linux) with a single dashboard for
+both sources. It replaces two earlier tools of mine, **mywhoosh2garmin** and a
+fork of the **Strava activities bulk exporter for Garmin Connect**. Their
+repositories have been removed; everything they did now lives here.
 
 ![Dashboard](docs/dashboard.png)
 
@@ -100,6 +100,8 @@ values used for converted files.
 
 ### Coming from the old apps?
 
+mywhoosh2garmin and the Strava Garmin Exporter are discontinued and their
+repositories removed — 2Garmin replaces both. If you used either,
 _Settings → Import from previous apps_ brings over sessions, Garmin tokens
 and upload history from `~/.mywhoosh2garmin` and the Strava Garmin Exporter
 app, so nothing is uploaded twice. If you ran the Strava exporter from source,
