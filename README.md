@@ -50,7 +50,8 @@ and remember what was uploaded.
 
 ## Download
 
-Get the latest installer from [**Releases**](../../releases):
+Download the installer for your platform from the **Assets** list of the
+[**latest release**](https://github.com/pgee70/2garmin/releases/latest):
 
 | Platform              | File                                      |
 | --------------------- | ----------------------------------------- |
