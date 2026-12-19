@@ -1,0 +1,7 @@
+#!/bin/sh
+# After a commit on main made from a terminal, asks whether to tag it as a
+# release (which starts the release build). See scripts/release.mjs.
+# Installed by `npm install` (git config core.hooksPath .githooks).
+[ -n "$TWOGARMIN_RELEASING" ] && exit 0
+command -v node >/dev/null 2>&1 || exit 0
+exec node scripts/release.mjs --hook

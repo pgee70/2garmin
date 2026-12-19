@@ -185,13 +185,32 @@ download Strava files through a browser window).
 ### Releasing
 
 CI (`.github/workflows/ci.yml`) runs lint, typecheck, unit and end-to-end
-tests on macOS, Windows and Linux, and builds installers as artifacts. To
-publish a release:
+tests on macOS, Windows and Linux, and builds installers as artifacts.
+Pushing a version tag (`v1.2.3`) runs `.github/workflows/release.yml`, which
+builds the installers and publishes them as a GitHub Release.
 
-```bash
-npm version 0.2.0        # bumps package.json and creates tag v0.2.0
-git push --follow-tags   # release.yml builds and publishes the installers
+**Tagging a release.** After every commit on `main` made from a terminal, a
+git hook (`.githooks/post-commit`, enabled by `npm install`) asks:
+
 ```
+Tag this commit as a release (starts the release build)? [y/N] y
+Current version: 0.1.0  (semantic versioning: MAJOR.MINOR.PATCH)
+  patch  0.1.1      bug fixes only
+  minor  0.2.0      new features, backwards compatible
+  major  1.0.0      breaking changes
+Release version — Enter for 0.1.1, patch/minor/major, or a version:
+Bump package.json to 0.1.1, commit and tag v0.1.1? [Y/n]
+Push main and v0.1.1 to origin now to start the release build? [Y/n]
+```
+
+Press Enter to skip (the default), or answer `y` and accept the next patch
+version, pick `minor`/`major`, or type any larger version (e.g. `1.0.0-rc.1`).
+Versions must be valid [semver](https://semver.org) and greater than the
+current one; one that skips versions (0.1.0 → 0.5.0) asks for confirmation.
+It then bumps `package.json`, commits `Release x.y.z`, tags `vx.y.z` and
+optionally pushes. The hook stays quiet for commits without a terminal (IDE
+commits, scripts, CI), on other branches and during rebases — run
+**`npm run release`** to do the same by hand.
 
 ## License
 

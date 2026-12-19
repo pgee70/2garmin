@@ -10,6 +10,7 @@
     "src/core",
     "src/shared",
     "test/unit/core",
+    "test/unit/scripts",
     "test/e2e",
     "test/mock-server",
     "test/helpers",

@@ -4,7 +4,7 @@ name: Release
 # signed), Windows (NSIS) and Linux (AppImage) and publishes them as a GitHub
 # Release when a version tag is pushed:
 #
-#   npm version 0.2.0 && git push --follow-tags
+#   npm run release     (or answer the post-commit hook's question; see README)
 
 on:
   push:
