@@ -1,7 +1,7 @@
 {
   "name": "2garmin",
   "productName": "2Garmin",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Sync your MyWhoosh and Strava activities to Garmin Connect — with the FIT fixes Garmin needs.",
   "main": "dist/main/index.js",
   "author": "Peter Gee",
